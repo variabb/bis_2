@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна робота №2 - Шифр гамування (XOR)</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Лабораторна робота №2</h1>
+      <h2>Шифр гамування (XOR)</h2>
+
+      <section class="block">
+        <h3>1. Відкритий текст</h3>
+        <label for="messageInput"
+          >Введіть текст українською мовою (≥ 10 символів):</label
+        >
+        <textarea
+          id="messageInput"
+          rows="3"
+          placeholder="Наприклад: Україна - це наша батьківщина"
+        ></textarea>
+      </section>
+
+      <section class="block">
+        <h3>2. Генерація гами</h3>
+        <div class="gamma-controls">
+          <label for="gammaType">Тип гами:</label>
+          <select id="gammaType">
+            <option value="long">GammaLong (довжина ≥ довжини тексту)</option>
+            <option value="short">
+              GammaShort (довжина < довжини тексту, циклічне повторення)
+            </option>
+          </select>
+          <button id="generateGammaBtn">Згенерувати гаму</button>
+        </div>
+        <label for="gammaOutput">Згенерована гамма (hex):</label>
+        <textarea
+          id="gammaOutput"
+          rows="2"
+          readonly
+          placeholder="Гамма з'явиться тут після генерації"
+        ></textarea>
+      </section>
+
+      <div class="button-group">
+        <button id="encryptBtn">Encrypt</button>
+      </div>
+
+      <section class="block">
+        <h3>4. Шифротекст</h3>
+        <label for="cipherOutput"
+          >Результат шифрування (hex, для копіювання):</label
+        >
+        <textarea
+          id="cipherOutput"
+          rows="3"
+          readonly
+          placeholder="Шифротекст з'явиться тут після шифрування"
+        ></textarea>
+        <label for="cipherInput"
+          >Введіть шифротекст для дешифрування (hex):</label
+        >
+        <textarea
+          id="cipherInput"
+          rows="3"
+          placeholder="Вставте hex-шифротекст сюди"
+        ></textarea>
+      </section>
+
+      <section class="block">
+        <h3>5. Гамма для дешифрування</h3>
+        <label for="gammaInput">Введіть гамму (hex):</label>
+        <textarea
+          id="gammaInput"
+          rows="2"
+          placeholder="Вставте hex-гаму сюди"
+        ></textarea>
+      </section>
+
+      <div class="button-group">
+        <button id="decryptBtn">Decrypt</button>
+      </div>
+      <section class="block">
+        <h3>6. Результат дешифрування</h3>
+        <label for="messageOutput">Розшифрований текст:</label>
+        <textarea
+          id="messageOutput"
+          rows="3"
+          readonly
+          placeholder="Розшифрований текст з'явиться тут"
+        ></textarea>
+      </section>
+
+      <section class="block">
+        <div id="status" class="status"></div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
